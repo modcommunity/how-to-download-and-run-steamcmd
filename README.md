@@ -12,6 +12,7 @@ SteamCMD is a [CLI tool](https://aws.amazon.com/what-is/cli/) that allows users 
 * [Automation With Script Files](#automation-with-script-files)
     * [Windows](#windows-1)
     * [Linux](#linux-1)
+* [Using The GameSpice App (Experimental)](#using-the-gamespice-app-experimental)
 * [Conclusion](#conclusion)
 
 ## Downloading & Running SteamCMD
@@ -180,6 +181,19 @@ APP_ID=<APP ID>
 
 $STEAM_CMD_LOC/steamcmd.sh +force_install_dir $INSTALL_DIR +login "$STEAM_USER" "$STEAM_PASS" +app_update $APP_ID validate +quit
 ```
+
+## Using The GameSpice App (Experimental)
+[**GameSpice**](https://gamespice.net) is our **open source** gaming platform for games, mods, servers, and addons, and the [GameSpice App](https://gamespice.net/app) is its desktop home (Windows, Linux, and macOS). **The app is experimental and only partially tested**, so use it **alongside** SteamCMD, not instead of it. The source is on [GitHub](https://github.com/gamespice-platform/app) (GPL-3.0), and bugs go in its [issues](https://github.com/gamespice-platform/app/issues).
+
+**Install:** on Linux run `curl -fsSL https://gamespice.net/install.sh | sh` (no root needed). On Windows or macOS, download the installer from the [releases page](https://github.com/gamespice-platform/app/releases) (`setup.exe`/`setup.msi` or the portable build on Windows, `.dmg` on macOS).
+
+SteamCMD downloads the **dedicated server files**; the app does not replace it, and it does not run SteamCMD for you. It helps afterwards:
+
+* **Server browser:** see the live player count and latency (measured from your own device) for servers built from those files.
+* **RCON:** a built-in RCON client for Source servers, with passwords encrypted on your device and never sent to the website.
+* **Pointing at a folder:** the app can use a game folder it did not detect, such as a dedicated server unpacked by hand, as the target of a sandbox. This is untested for SteamCMD installs.
+
+Hosting a server from the app itself is not supported yet.
 
 ## Conclusion
 That's it! By now, you should be able to automatically create and update applications through SteamCMD using script files or by executing commands one-by-one.
